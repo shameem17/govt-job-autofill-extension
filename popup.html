@@ -1,62 +1,66 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Govt Job Autofill</title>
-  <style>
-    :root { font-family: Inter, system-ui, -apple-system, sans-serif; color: #172033; background: #f6f7fb; }
-    body { width: 360px; margin: 0; padding: 16px; box-sizing: border-box; }
-    h1 { font-size: 18px; margin: 0 0 4px; } p { color: #596579; font-size: 12px; line-height: 1.5; }
-    label { display:block; font-size:12px; font-weight:600; margin:12px 0 5px; }
-    input, textarea, select { width:100%; box-sizing:border-box; border:1px solid #d5dbe6; border-radius:8px; padding:9px; background:white; font:inherit; font-size:13px; }
-    textarea { min-height:150px; resize:vertical; font-family:ui-monospace, monospace; }
-    button { border:0; border-radius:8px; padding:10px 12px; font-weight:650; cursor:pointer; background:#4f46e5; color:white; }
-    button.secondary { background:#e8eaf2; color:#263047; } button:disabled { opacity:.5; cursor:not-allowed; }
-    .row { display:flex; gap:8px; margin-top:10px; } .row button { flex:1; }
-    .hidden { display:none; } .status { min-height:18px; font-size:12px; margin-top:10px; color:#334155; }
-    .note { background:#eef2ff; padding:9px; border-radius:8px; }
-    .small { font-size:11px; }
-  </style>
-</head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Govt Job Autofill</title>
+<style>
+:root{font-family:Inter,system-ui,-apple-system,sans-serif;color:#172033;background:#f6f7fb}*{box-sizing:border-box}body{width:420px;max-height:600px;overflow:auto;margin:0;padding:16px}h1{font-size:18px;margin:0 0 4px}h2{font-size:14px;margin:16px 0 8px}p{color:#596579;font-size:12px;line-height:1.5}label{display:block;font-size:11px;font-weight:650;margin:9px 0 4px}input,textarea,select{width:100%;border:1px solid #d5dbe6;border-radius:7px;padding:8px;background:#fff;font:inherit;font-size:12px}button{border:0;border-radius:7px;padding:9px 10px;font-weight:650;cursor:pointer;background:#4f46e5;color:white;font-size:12px}button.secondary{background:#e8eaf2;color:#263047}button.danger{background:#fee4e2;color:#912018}.hidden{display:none}.row{display:flex;gap:7px;margin-top:9px}.row>*{flex:1}.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 9px}.section{border-top:1px solid #e1e5ed;padding-top:4px;margin-top:12px}.status{min-height:18px;font-size:11px;margin-top:10px}.note{background:#eef2ff;padding:8px;border-radius:7px}.small{font-size:10px}.item{border:1px solid #dfe3eb;border-radius:8px;padding:8px;margin:8px 0}.item-head{display:flex;justify-content:space-between;align-items:center}.item-head strong{font-size:11px}.preview-item{display:grid;grid-template-columns:22px 1fr;gap:6px;padding:7px 0;border-bottom:1px solid #edf0f5;font-size:11px}.preview-item small{display:block;color:#697386}.muted{color:#697386}.toolbar{display:flex;gap:8px;align-items:center}.toolbar select{flex:1}
+</style></head>
 <body>
-  <h1>Govt Job Autofill</h1>
-  <p>Encrypted, local-first application profile manager.</p>
-  <section id="setup" class="hidden">
-    <label for="newPassword">Create master password</label>
-    <input id="newPassword" type="password" autocomplete="new-password" minlength="12" placeholder="At least 12 characters">
-    <label for="confirmPassword">Confirm master password</label>
-    <input id="confirmPassword" type="password" autocomplete="new-password">
-    <button id="createVault" style="width:100%;margin-top:12px">Create encrypted vault</button>
-    <p class="note">Your password is not stored or recoverable. Keep an encrypted backup and remember this password.</p>
-  </section>
-  <section id="unlock" class="hidden">
-    <label for="masterPassword">Master password</label>
-    <input id="masterPassword" type="password" autocomplete="current-password" placeholder="Enter master password">
-    <button id="unlockVault" style="width:100%;margin-top:12px">Unlock</button>
-  </section>
-  <section id="workspace" class="hidden">
-    <label for="profileId">Select profile</label>
-    <select id="profileId"></select>
-    <label for="profileJson">Profile data (JSON)</label>
-    <textarea id="profileJson" spellcheck="false"></textarea>
-    <p class="small">Edit the JSON and save. Use a unique numeric ID for each person.</p>
-    <div class="row">
-      <button id="saveProfile">Save profile</button>
-      <button id="addProfile" class="secondary">Add profile</button>
-    </div>
-    <div class="row">
-      <button id="autofill">Autofill current page</button>
-      <button id="lock" class="secondary">Lock</button>
-    </div>
-    <div class="row">
-      <button id="exportVault" class="secondary">Export backup</button>
-      <button id="importVault" class="secondary">Import backup</button>
-    </div>
-    <input id="backupFile" type="file" accept="application/json,.json" class="hidden">
-    <p class="note small">Autofill only fills confidently matched fields. Review every value before submitting the application.</p>
-  </section>
-  <div id="status" class="status" role="status" aria-live="polite"></div>
-  <script type="module" src="/src/popup/popup.ts"></script>
-</body>
-</html>
+<h1>Govt Job Autofill</h1><p>Encrypted profiles. Your data stays in this browser.</p>
+<section id="setup" class="hidden">
+<label for="newPassword">Create master password (12+ characters)</label><input id="newPassword" type="password" autocomplete="new-password">
+<label for="confirmPassword">Confirm password</label><input id="confirmPassword" type="password" autocomplete="new-password">
+<button id="createVault" style="width:100%;margin-top:12px">Create encrypted vault</button>
+<p class="note">Keep your password safe. It cannot be recovered.</p>
+</section>
+<section id="unlock" class="hidden">
+<label for="masterPassword">Master password</label><input id="masterPassword" type="password" autocomplete="current-password">
+<button id="unlockVault" style="width:100%;margin-top:12px">Unlock vault</button>
+</section>
+<section id="workspace" class="hidden">
+<div class="toolbar"><select id="profileId" aria-label="Select profile"></select><button id="addProfile" class="secondary">Add person</button></div>
+<div id="editor">
+<div class="section"><h2>Personal information</h2><div class="grid">
+<div><label>Profile ID</label><input id="f_id" inputmode="numeric" placeholder="e.g. 1001"></div>
+<div><label>Full name (English)</label><input id="f_fullName"></div>
+<div><label>Full name (Bangla)</label><input id="f_fullNameBangla"></div>
+<div><label>Father's name</label><input id="f_fatherName"></div>
+<div><label>Mother's name</label><input id="f_motherName"></div>
+<div><label>Date of birth</label><input id="f_dateOfBirth" type="date"></div>
+<div><label>Gender</label><select id="f_gender"><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select></div>
+<div><label>Nationality</label><input id="f_nationality"></div>
+<div><label>Religion</label><input id="f_religion"></div>
+<div><label>Marital status</label><select id="f_maritalStatus"><option value="">Select</option><option>Unmarried</option><option>Married</option><option>Divorced</option><option>Widowed</option></select></div>
+<div><label>NID number</label><input id="f_nid"></div>
+<div><label>Birth registration</label><input id="f_birthRegistration"></div>
+<div><label>Mobile</label><input id="f_mobile" inputmode="tel"></div>
+<div><label>Email</label><input id="f_email" type="email"></div>
+</div></div>
+<div class="section"><h2>Present address</h2><div class="grid">
+<div><label>Village</label><input id="p_village"></div><div><label>House</label><input id="p_house"></div>
+<div><label>Road</label><input id="p_road"></div><div><label>Post office</label><input id="p_postOffice"></div>
+<div><label>Post code</label><input id="p_postCode"></div><div><label>Upazila / Thana</label><input id="p_upazila"></div>
+<div><label>District</label><input id="p_district"></div><div><label>Division</label><input id="p_division"></div>
+</div><label><input id="sameAddress" type="checkbox" style="width:auto"> Permanent address is same as present</label></div>
+<div class="section"><h2>Permanent address</h2><div class="grid">
+<div><label>Village</label><input id="a_village"></div><div><label>House</label><input id="a_house"></div>
+<div><label>Road</label><input id="a_road"></div><div><label>Post office</label><input id="a_postOffice"></div>
+<div><label>Post code</label><input id="a_postCode"></div><div><label>Upazila / Thana</label><input id="a_upazila"></div>
+<div><label>District</label><input id="a_district"></div><div><label>Division</label><input id="a_division"></div>
+</div></div>
+<div class="section"><div class="item-head"><h2>Education</h2><button id="addEducation" class="secondary">Add education</button></div><div id="educationList"></div></div>
+<div class="section"><div class="item-head"><h2>Employment history</h2><button id="addEmployment" class="secondary">Add experience</button></div><div id="employmentList"></div></div>
+<div class="row"><button id="saveProfile">Save profile</button><button id="lock" class="secondary">Lock vault</button></div>
+<div class="row"><button id="scanPage">Preview autofill</button><button id="exportVault" class="secondary">Export backup</button><button id="importVault" class="secondary">Import</button></div>
+<input id="backupFile" type="file" accept="application/json,.json" class="hidden">
+</div>
+<div id="preview" class="hidden">
+<div class="item-head"><h2>Review matched fields</h2><button id="backToEditor" class="secondary">Back</button></div>
+<p id="previewSummary"></p><div id="previewList"></div>
+<div class="row"><button id="applySelected">Fill selected fields</button><button id="selectAll" class="secondary">Select all</button></div>
+<p class="note small">Only selected, empty fields will be filled. The form will not be submitted. Review the page before submitting yourself.</p>
+</div>
+</section>
+<div id="status" class="status" role="status" aria-live="polite"></div>
+<script type="module" src="/src/popup/popup.ts"></script>
+</body></html>
