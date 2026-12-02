@@ -73,7 +73,18 @@ function setNativeValue(element: HTMLInputElement | HTMLTextAreaElement, value: 
 }
 function eligible(el: Element): el is HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement {
   if (!(el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement || el instanceof HTMLSelectElement)) return false;
-  if (el.disabled || el.readOnly || el.type === "hidden") return false;
+  if (el.disabled) return false;
+
+if (
+  (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement) &&
+  el.readOnly
+) {
+  return false;
+}
+
+if (el instanceof HTMLInputElement && el.type === "hidden") {
+  return false;
+}
   if (el instanceof HTMLInputElement && ["password", "file", "submit", "button", "reset", "image", "checkbox", "radio"].includes(el.type)) return false;
   const description = fieldDescription(el);
   if (/captcha|one time|otp|verification code|password|credit card|cvv|security code/.test(description)) return false;
