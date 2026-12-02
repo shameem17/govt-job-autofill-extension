@@ -1,0 +1,47 @@
+{
+  "id": "1001",
+  "data": {
+    "fullName": "Your full name",
+    "fullNameBangla": "আপনার নাম",
+    "fatherName": "Father name",
+    "motherName": "Mother name",
+    "dateOfBirth": "1997-01-15",
+    "gender": "Male",
+    "nationality": "Bangladeshi",
+    "religion": "Islam",
+    "maritalStatus": "Unmarried",
+    "nid": "",
+    "birthRegistration": "",
+    "mobile": "01XXXXXXXXX",
+    "email": "you@example.com",
+    "presentAddress": {
+      "village": "",
+      "postOffice": "",
+      "postCode": "",
+      "upazila": "",
+      "district": "",
+      "division": ""
+    },
+    "permanentAddress": {
+      "village": "",
+      "postOffice": "",
+      "postCode": "",
+      "upazila": "",
+      "district": "",
+      "division": ""
+    },
+    "education": [
+      {
+        "exam": "SSC",
+        "board": "",
+        "institution": "",
+        "group": "",
+        "passingYear": "2013",
+        "roll": "",
+        "registration": "",
+        "result": "",
+        "gpa": ""
+      }
+    ]
+  }
+}

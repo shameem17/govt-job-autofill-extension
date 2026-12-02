@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Govt Job Autofill</title>
+  <style>
+    :root { font-family: Inter, system-ui, -apple-system, sans-serif; color: #172033; background: #f6f7fb; }
+    body { width: 360px; margin: 0; padding: 16px; box-sizing: border-box; }
+    h1 { font-size: 18px; margin: 0 0 4px; } p { color: #596579; font-size: 12px; line-height: 1.5; }
+    label { display:block; font-size:12px; font-weight:600; margin:12px 0 5px; }
+    input, textarea, select { width:100%; box-sizing:border-box; border:1px solid #d5dbe6; border-radius:8px; padding:9px; background:white; font:inherit; font-size:13px; }
+    textarea { min-height:150px; resize:vertical; font-family:ui-monospace, monospace; }
+    button { border:0; border-radius:8px; padding:10px 12px; font-weight:650; cursor:pointer; background:#4f46e5; color:white; }
+    button.secondary { background:#e8eaf2; color:#263047; } button:disabled { opacity:.5; cursor:not-allowed; }
+    .row { display:flex; gap:8px; margin-top:10px; } .row button { flex:1; }
+    .hidden { display:none; } .status { min-height:18px; font-size:12px; margin-top:10px; color:#334155; }
+    .note { background:#eef2ff; padding:9px; border-radius:8px; }
+    .small { font-size:11px; }
+  </style>
+</head>
+<body>
+  <h1>Govt Job Autofill</h1>
+  <p>Encrypted, local-first application profile manager.</p>
+  <section id="setup" class="hidden">
+    <label for="newPassword">Create master password</label>
+    <input id="newPassword" type="password" autocomplete="new-password" minlength="12" placeholder="At least 12 characters">
+    <label for="confirmPassword">Confirm master password</label>
+    <input id="confirmPassword" type="password" autocomplete="new-password">
+    <button id="createVault" style="width:100%;margin-top:12px">Create encrypted vault</button>
+    <p class="note">Your password is not stored or recoverable. Keep an encrypted backup and remember this password.</p>
+  </section>
+  <section id="unlock" class="hidden">
+    <label for="masterPassword">Master password</label>
+    <input id="masterPassword" type="password" autocomplete="current-password" placeholder="Enter master password">
+    <button id="unlockVault" style="width:100%;margin-top:12px">Unlock</button>
+  </section>
+  <section id="workspace" class="hidden">
+    <label for="profileId">Select profile</label>
+    <select id="profileId"></select>
+    <label for="profileJson">Profile data (JSON)</label>
+    <textarea id="profileJson" spellcheck="false"></textarea>
+    <p class="small">Edit the JSON and save. Use a unique numeric ID for each person.</p>
+    <div class="row">
+      <button id="saveProfile">Save profile</button>
+      <button id="addProfile" class="secondary">Add profile</button>
+    </div>
+    <div class="row">
+      <button id="autofill">Autofill current page</button>
+      <button id="lock" class="secondary">Lock</button>
+    </div>
+    <div class="row">
+      <button id="exportVault" class="secondary">Export backup</button>
+      <button id="importVault" class="secondary">Import backup</button>
+    </div>
+    <input id="backupFile" type="file" accept="application/json,.json" class="hidden">
+    <p class="note small">Autofill only fills confidently matched fields. Review every value before submitting the application.</p>
+  </section>
+  <div id="status" class="status" role="status" aria-live="polite"></div>
+  <script type="module" src="/src/popup/popup.ts"></script>
+</body>
+</html>
