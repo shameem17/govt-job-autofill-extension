@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build && node scripts/copy-manifest.mjs",
+    "build": "tsc --noEmit && vite build && node scripts/copy-manifest.mjs && node scripts/verify-package.mjs",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {

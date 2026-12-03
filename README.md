@@ -28,7 +28,7 @@ npm run build
 
 The build command automatically copies `manifest.json` into `dist/`. Vite compiles the TypeScript popup entry into a JavaScript bundle and rewrites the generated `dist/popup.html` to load that bundle.
 
-**Important:** Load only the generated `dist` folder in Chrome. Do not load the repository root, and do not copy the source `popup.html` over `dist/popup.html`. The source HTML intentionally points to `/src/popup/popup.ts`, which is not directly executable by Chrome.
+**Important:** Load only the generated `dist` folder in Chrome. Do not load the repository root or copy the source `popup.html` over `dist/popup.html`. The source HTML references TypeScript for Vite development; the build script rewrites the packaged HTML to load the compiled JavaScript bundle.
 
 1. Open `chrome://extensions`.
 2. Remove the previously loaded development/root-folder copy if present.
