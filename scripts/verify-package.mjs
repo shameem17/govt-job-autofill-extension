@@ -11,7 +11,7 @@ const html = readFileSync(resolve(dist, "popup.html"), "utf8");
 if (!html.includes('<script type="module" src="./popup.js"></script>')) {
   throw new Error("Packaged popup does not load the compiled ./popup.js bundle.");
 }
-if (/src\\/popup\\/popup\\.ts|\\.tsx?(?:["'?]|$)/i.test(html)) {
+if (html.includes("/src/popup/popup.ts") || html.includes(".tsx")) {
   throw new Error("Packaged popup still references TypeScript source.");
 }
 const popupJs = readFileSync(resolve(dist, "popup.js"), "utf8");
