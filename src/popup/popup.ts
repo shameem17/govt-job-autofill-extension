@@ -14,6 +14,8 @@ let currentUnmatched:string[]=[];
 let selectedProfileId="";
 function message(text:string,error=false){status.textContent=text;status.style.color=error?"#b42318":"#334155";}
 function show(section:HTMLElement){[setup,unlock,workspace].forEach(s=>s.classList.add("hidden"));section.classList.remove("hidden");}
+show(setup);
+message("Loading your local vault...");
 function validateData(data:unknown):data is VaultData {
   if(!data||typeof data!=="object")return false;
   const v=data as VaultData;
@@ -161,4 +163,4 @@ $("backupFile").addEventListener("change",async event=>{
   }catch(e){message(e instanceof Error?e.message:"Import failed.",true);}finally{($("backupFile") as HTMLInputElement).value="";}
 });
 $("lock").addEventListener("click",()=>{masterPassword="";vaultData=null;currentMatches=[];for(const id of ["masterPassword","newPassword","confirmPassword"])($(id) as HTMLInputElement).value="";show(unlock);message("Vault locked.");});
-void refresh().catch(()=>message("Could not initialize local storage.",true));
+void refresh().catch((error:unknown)=>{show(setup);message(error instanceof Error?`Local storage error: ${error.message}`:"Could not initialize local storage. Check extension permissions and reload.",true);});
