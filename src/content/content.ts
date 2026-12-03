@@ -97,7 +97,9 @@ function optionCanAccept(el: HTMLSelectElement, value: string): boolean {
     return !!option.value && (label === target || optionValue === target || label.includes(target) || target.includes(label));
   });
 }
+let cachedMatches: Array<{ element: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement; value: string }> = [];
 function scan(data: Record<string,unknown>): { matches: FieldMatch[]; unmatched: string[] } {
+  cachedMatches = [];
   const values = flatten(data);
   const elements = fields();
   const used = new Set<number>();
@@ -118,10 +120,12 @@ function scan(data: Record<string,unknown>): { matches: FieldMatch[]; unmatched:
     }
     used.add(best.index);
     const label = fieldDescription(best.el) || best.el.tagName.toLowerCase();
+    const status = ("value" in best.el && String(best.el.value).trim()) ? "already-filled" : "ready";
+    const fieldIndex = matches.length;
+    cachedMatches.push({element:best.el,value:item.value});
     matches.push({
-      fieldIndex:best.index, profileKey:item.key, value:item.value, fieldLabel:label,
-      confidence:Math.round(best.score*100),
-      status:("value" in best.el && String(best.el.value).trim()) ? "already-filled" : "ready"
+      fieldIndex, profileKey:item.key, value:item.value, fieldLabel:label,
+      confidence:Math.round(best.score*100), status
     });
   }
   return {matches,unmatched};
@@ -143,15 +147,16 @@ function setValue(el: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
   el.dispatchEvent(new Event("change",{bubbles:true}));
   return true;
 }
-function apply(items: Array<{fieldIndex:number;value:string}>): {filled:number;skipped:number} {
-  const elements = fields();
+function apply(items: Array<{fieldIndex:number}>): {filled:number;skipped:number} {
   let filled = 0;
   let skipped = 0;
   for (const item of items) {
-    const el = elements[item.fieldIndex];
-    if (!el || ("value" in el && String(el.value).trim())) { skipped++; continue; }
-    if (setValue(el,item.value)) filled++; else skipped++;
+    const cached = cachedMatches[item.fieldIndex];
+    const el = cached?.element;
+    if (!el || !el.isConnected || ("value" in el && String(el.value).trim())) { skipped++; continue; }
+    if (setValue(el,cached.value)) filled++; else skipped++;
   }
+  cachedMatches = [];
   return {filled,skipped};
 }
 const guard = window as Window & {__gjaListenerInstalled?:boolean};
