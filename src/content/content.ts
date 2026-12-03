@@ -36,13 +36,32 @@ const ALIASES: Record<string, string[]> = {
   "permanentAddress.postCode": ["permanent post code","স্থায়ী পোস্ট কোড","স্থায়ী পোস্ট কোড"],
   "permanentAddress.upazila": ["permanent upazila","স্থায়ী উপজেলা","স্থায়ী উপজেলা"],
   "permanentAddress.district": ["permanent district","স্থায়ী জেলা","স্থায়ী জেলা"],
-  "permanentAddress.division": ["permanent division","স্থায়ী বিভাগ","স্থায়ী বিভাগ"]
+  "permanentAddress.division": ["permanent division","স্থায়ী বিভাগ","স্থায়ী বিভাগ"],
+  exam: ["exam","examination","degree","পরীক্ষার নাম"],
+  board: ["board","university","শিক্ষা বোর্ড","বিশ্ববিদ্যালয়"],
+  institution: ["institution","school","college","institute","প্রতিষ্ঠানের নাম"],
+  group: ["group","subject","বিভাগ","বিষয়","বিষয়"],
+  passingYear: ["passing year","year of passing","পরীক্ষার সাল"],
+  roll: ["roll","roll number","রোল"],
+  registration: ["registration","registration number","রেজিস্ট্রেশন"],
+  result: ["result","division","class","ফলাফল"],
+  gpa: ["gpa","cgpa","grade point","জিপিএ"],
+  organization: ["organization","employer","company","প্রতিষ্ঠান"],
+  position: ["position","designation","job title","পদবি"],
+  startDate: ["start date","joining date","from date","যোগদানের তারিখ"],
+  endDate: ["end date","leaving date","to date","শেষ তারিখ"],
+  description: ["responsibilities","job description","duties","দায়িত্ব"]
 };
 function flatten(value: Record<string, unknown>, prefix = ""): FlatValue[] {
   const result: FlatValue[] = [];
   for (const [key,item] of Object.entries(value)) {
     const path = prefix ? prefix + "." + key : key;
-    if (item && typeof item === "object" && !Array.isArray(item)) result.push(...flatten(item as Record<string,unknown>,path));
+    if (Array.isArray(item)) {
+      item.forEach((entry,index) => {
+        const arrayPath = path + "." + index;
+        if (entry && typeof entry === "object" && !Array.isArray(entry)) result.push(...flatten(entry as Record<string,unknown>,arrayPath));
+      });
+    } else if (item && typeof item === "object") result.push(...flatten(item as Record<string,unknown>,path));
     else if (["string","number","boolean"].includes(typeof item) && String(item).trim()) result.push({key:path,value:String(item)});
   }
   return result;
