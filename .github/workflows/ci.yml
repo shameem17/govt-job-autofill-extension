@@ -2,7 +2,7 @@ name: Extension CI
 
 on:
   push:
-    branches: [main, "feat/**"]
+    branches: [main, "feat/**", "fix/**"]
   pull_request:
     branches: [main]
 
@@ -23,7 +23,5 @@ jobs:
         run: npm run typecheck
       - name: Build extension
         run: npm run build
-      - name: Package manifest
-        run: cp manifest.json dist/manifest.json
       - name: Verify packaged extension
-        run: test -f dist/manifest.json && test -f dist/popup.html && test -f dist/content.js
+        run: node scripts/verify-package.mjs
