@@ -32,7 +32,7 @@ function renderProfiles(selected?:string){
   if(selected)select.value=selected;
   selectedProfileId=select.value;loadSelected();
 }
-function renderRepeatable<T extends Record<string,string>>(containerId:string,items:T[],fields:Array<{key:keyof T;label:string}>){
+function renderRepeatable<T extends object>(containerId:string,items:T[],fields:Array<{key:keyof T;label:string}>){
   const container=$(containerId);container.replaceChildren();
   items.forEach((item,index)=>{
     const card=document.createElement("div");card.className="item";
