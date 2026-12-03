@@ -1,6 +1,6 @@
 # Govt Job Autofill (Chrome Extension)
 
-A local-first Manifest V3 Chrome extension prototype for managing multiple application profiles and autofilling standard HTML forms.
+A local-first Manifest V3 Chrome extension for managing multiple encrypted application profiles and reviewing autofill matches on standard HTML forms.
 
 ## Privacy and security model
 
@@ -40,7 +40,7 @@ This is a functional foundation, not a certified or fully validated production r
 
 - Generic field matching is deliberately conservative and will miss many portal-specific fields.
 - Education/experience repeatable rows, Bangla-specific field aliases, district/board option normalization, photo/signature upload, and portal adapters need implementation and testing.
-- The initial UI edits profile JSON directly rather than providing a polished guided form.
+- The guided profile editor covers personal information, addresses, education, and employment; portal-specific field layouts still need adapters and real-world validation.
 - Browser popup closure clears the in-memory password/data when the popup context is destroyed, but JavaScript memory cannot be guaranteed to be physically zeroized.
 - Browser/device malware, malicious extensions, compromised pages, and unlocked-session attacks remain risks.
 - The code requires security review, accessibility review, automated tests, and Chrome Web Store policy review before public release.
@@ -49,11 +49,20 @@ This is a functional foundation, not a certified or fully validated production r
 
 1. Add unit tests for crypto, schema validation, matching, and import/export.
 2. Add portal adapters with explicit selectors and test fixtures for each supported recruitment portal.
-3. Build guided profile forms and field-level preview/confirmation.
+3. Expand the guided profile schema and field-level preview/confirmation with portal-specific fixtures.
 4. Add an inactivity lock and explicit lock-on-close/session lifecycle checks.
 5. Add robust file-upload UX using user-initiated file selection; never bypass browser file-input security.
 6. Add a privacy policy and accurate Chrome Web Store disclosures.
 7. Run dependency audit, static analysis, CSP review, and manual penetration testing.
+
+## Phase 2 implementation
+
+- Guided personal and address forms, including present/permanent address copying.
+- Repeatable education and employment entries.
+- Autofill preview with confidence score, existing-value detection, and explicit per-field selection.
+- Application only targets fields discovered during preview, skips fields that already contain values, and never submits the form.
+- Generic Bangla/English aliases and array-based education/employment matching are initial heuristics, not a guarantee of compatibility with every recruitment portal.
+- GitHub Actions runs TypeScript checks and a production build on pushes and pull requests.
 
 ## Important
 
