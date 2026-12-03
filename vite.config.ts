@@ -3,16 +3,17 @@ import { resolve } from "node:path";
 
 export default defineConfig({
   base: "./",
+  publicDir: false,
   build: {
     outDir: "dist",
     emptyOutDir: true,
     rollupOptions: {
       input: {
-        popup: resolve(__dirname, "popup.html"),
+        popup: resolve(__dirname, "src/popup/popup.ts"),
         content: resolve(__dirname, "src/content/content.ts")
       },
       output: {
-        entryFileNames: (chunk) => chunk.name === "content" ? "content.js" : "assets/[name].js",
+        entryFileNames: "[name].js",
         chunkFileNames: "assets/[name]-[hash].js",
         assetFileNames: "assets/[name]-[hash][extname]"
       }
