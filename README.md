@@ -26,9 +26,15 @@ npm run typecheck
 npm run build
 ```
 
-After `npm run build`, copy the root `manifest.json` into `dist/`. Vite generates the packaged `dist/popup.html`, `dist/content.js`, and `dist/assets/` files. Do not copy the source `popup.html` over the generated one.
+The build command automatically copies `manifest.json` into `dist/`. Vite compiles the TypeScript popup entry into a JavaScript bundle and rewrites the generated `dist/popup.html` to load that bundle.
 
-Load the `dist` folder using `chrome://extensions` → Developer mode → Load unpacked.
+**Important:** Load only the generated `dist` folder in Chrome. Do not load the repository root, and do not copy the source `popup.html` over `dist/popup.html`. The source HTML intentionally points to `/src/popup/popup.ts`, which is not directly executable by Chrome.
+
+1. Open `chrome://extensions`.
+2. Remove the previously loaded development/root-folder copy if present.
+3. Enable Developer mode → **Load unpacked**.
+4. Select the project's `dist` folder (not the repository root).
+5. After future builds, click the extension's Reload button.
 
 ## Profile JSON format
 
